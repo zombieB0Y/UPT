@@ -1,1 +1,1 @@
-"""UPT - Windows 11 network diagnostic backend for gamers."""
+"""UPT - Windows 10 & 11 network diagnostic backend for gamers."""

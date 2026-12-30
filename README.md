@@ -1,6 +1,6 @@
 # UPT — Gamer Network Diagnostics
 
-A free, open-source Windows 11 desktop network diagnostic app for gamers built with **Python 3.12 + PyWebView** (Edge WebView2).
+A free, open-source Windows 10 & 11 desktop network diagnostic app for gamers built with **Python 3.12 + PyWebView** (Edge WebView2).
 
 ## Features
 
@@ -52,7 +52,22 @@ Supported `probe` modes: `"auto"` (ICMP with TCP handshake fallback), `"icmp"`, 
 
 ## Quick Start
 
-**Requirements:** Windows 11 (Microsoft Edge WebView2 Runtime included) and Python 3.12 (64-bit).
+**Requirements:** Windows 10 or Windows 11 (64-bit). Microsoft Edge WebView2 Runtime is built into Windows 11; on Windows 10, `setup.bat` installs it automatically if missing.
+
+### One-Click Setup (Recommended)
+
+Double-click **`setup.bat`** (or run it in Command Prompt / PowerShell). It automatically:
+1. Checks for and installs **Microsoft Edge WebView2 Runtime** (via `winget` or Microsoft's Evergreen Bootstrapper).
+2. Checks for and installs **Python 3.10+ (64-bit)** (installs Python 3.12 if missing).
+3. Creates `.venv` and installs all dependencies from `requirements.txt`.
+4. Verifies imports and offers to launch UPT silently via `launch.vbs`.
+
+```powershell
+# Or run non-interactively:
+.\setup.bat --no-prompt
+```
+
+### Manual Setup
 
 ```powershell
 # Create virtual environment and install dependencies

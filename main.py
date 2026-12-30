@@ -1,4 +1,4 @@
-"""UPT — Windows 11 desktop network diagnostic app for gamers."""
+"""UPT — Windows 10 & 11 desktop network diagnostic app for gamers."""
 
 from __future__ import annotations
 
