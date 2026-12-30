@@ -16,7 +16,7 @@ UI_ICON = ROOT_DIR / "ui" / "icon.ico"
 def main() -> None:
     api = UptApi(ROOT_DIR / "servers.json")
     window = webview.create_window(
-        title="UPT — Gamer Network Diagnostics",
+        title="UPT — Ultimate Ping Test",
         url=str(UI_INDEX),
         js_api=api,
         width=1280,

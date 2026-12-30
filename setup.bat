@@ -11,7 +11,7 @@ set "PY_URL=https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe"
 set "PYTHON_EXE="
 
 echo ========================================================
-echo   UPT - Gamer Network Diagnostics Setup (Windows 10/11)
+echo   UPT - Ultimate Ping Test Setup (Windows 10/11)
 echo ========================================================
 echo.
 
