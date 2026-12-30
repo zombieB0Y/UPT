@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPT — Gamer Network Diagnostics</title>
+  <link rel="icon" href="icon.ico" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 12h4l3-7 4 14 3-7h6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">UPT</div>
+          <div class="brand-sub">Network Diagnostics</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Primary navigation">
+        <button class="nav-item active" data-view="ping">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke-linecap="round" />
+          </svg>
+          <span>Game Ping</span>
+        </button>
+
+        <button class="nav-item" data-view="monitor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polyline points="22 12 18 12 15 20 9 4 6 12 2 12" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Continuous Monitor</span>
+        </button>
+
+        <button class="nav-item" data-view="speedtest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 14l4-4" stroke-linecap="round" />
+            <path d="M3.34 19a10 10 0 1 1 17.32 0" stroke-linecap="round" />
+          </svg>
+          <span>Speed Test</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="config-meta">
+          <span class="dot-online"></span>
+          <span id="sidebar-server-count">Loading servers...</span>
+        </div>
+        <button id="btn-reload-servers" class="btn btn-ghost btn-sm full-width">
+          Reload servers.json
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1 id="view-title" class="view-title">Game Ping Tester</h1>
+          <p id="view-subtitle" class="view-subtitle">Concurrent ICMP &amp; TCP fallback latency probes sorted by lowest ping</p>
+        </div>
+
+        <div class="report-dropdown">
+          <button id="btn-report-menu" class="btn btn-secondary">
+            <span>Copy / Export Report</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div id="report-menu" class="dropdown-menu hidden">
+            <button data-report-action="copy-json">Copy Report (JSON)</button>
+            <button data-report-action="copy-csv">Copy Report (CSV)</button>
+            <div class="dropdown-divider"></div>
+            <button data-report-action="export-json">Export JSON File…</button>
+            <button data-report-action="export-csv">Export CSV File…</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- VIEW 1: Game Ping -->
+      <section id="view-ping" class="view active">
+        <div class="toolbar card">
+          <div class="filter-group">
+            <div id="game-filter-pills" class="pill-row"></div>
+            <div id="region-filter-pills" class="pill-row sub-pills hidden"></div>
+          </div>
+
+          <div class="toolbar-actions">
+            <label class="select-wrap">
+              <span>Probes</span>
+              <select id="ping-probe-count">
+                <option value="4">4</option>
+                <option value="6" selected>6</option>
+                <option value="10">10</option>
+              </select>
+            </label>
+            <button id="btn-run-ping" class="btn btn-primary">Run Ping Test</button>
+            <button id="btn-stop-ping" class="btn btn-danger hidden">Stop</button>
+          </div>
+        </div>
+
+        <div id="ping-progress-wrap" class="progress-wrap hidden">
+          <div class="progress-bar"><div id="ping-progress-fill" class="progress-fill"></div></div>
+          <span id="ping-progress-text" class="progress-text">0 / 0</span>
+        </div>
+
+        <div class="stat-grid stat-grid-3">
+          <div class="card stat-card">
+            <div class="stat-label">Best Server</div>
+            <div id="ping-best-value" class="stat-value">—</div>
+            <div id="ping-best-meta" class="stat-meta">Run a test to find your lowest ping</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-label">Servers Tested</div>
+            <div id="ping-tested-value" class="stat-value">0</div>
+            <div id="ping-tested-meta" class="stat-meta">Sorted automatically by avg latency</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-label">Average Packet Loss</div>
+            <div id="ping-loss-value" class="stat-value">—</div>
+            <div id="ping-loss-meta" class="stat-meta">Across completed probes</div>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Game</th>
+                <th>Region</th>
+                <th>Server</th>
+                <th>Proto</th>
+                <th class="num">Min</th>
+                <th class="num">Avg</th>
+                <th class="num">Median</th>
+                <th class="num">Jitter</th>
+                <th class="num">Loss</th>
+                <th class="actions-col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ping-table-body">
+              <tr class="empty-row"><td colspan="10">Loading servers…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW 2: Continuous Monitor -->
+      <section id="view-monitor" class="view">
+        <div class="toolbar card monitor-toolbar">
+          <div class="monitor-inputs">
+            <label class="select-wrap grow">
+              <span>Target Server</span>
+              <select id="monitor-server-select"></select>
+            </label>
+            <label class="select-wrap grow">
+              <span>Or Custom IP / Host</span>
+              <input id="monitor-custom-host" type="text" placeholder="e.g. 1.1.1.1 or gaming.example.com" />
+            </label>
+            <label class="select-wrap">
+              <span>Interval</span>
+              <select id="monitor-interval">
+                <option value="500">500 ms</option>
+                <option value="1000" selected>1 s</option>
+                <option value="2000">2 s</option>
+              </select>
+            </label>
+          </div>
+          <div class="toolbar-actions">
+            <button id="btn-start-monitor" class="btn btn-primary">Start</button>
+            <button id="btn-stop-monitor" class="btn btn-danger hidden">Stop</button>
+            <button id="btn-reset-monitor" class="btn btn-ghost">Reset</button>
+          </div>
+        </div>
+
+        <div class="stat-grid stat-grid-6">
+          <div class="card stat-card compact">
+            <div class="stat-label">Current</div>
+            <div id="mon-current" class="stat-value">—</div>
+          </div>
+          <div class="card stat-card compact">
+            <div class="stat-label">Min</div>
+            <div id="mon-min" class="stat-value">—</div>
+          </div>
+          <div class="card stat-card compact">
+            <div class="stat-label">Avg</div>
+            <div id="mon-avg" class="stat-value">—</div>
+          </div>
+          <div class="card stat-card compact">
+            <div class="stat-label">Median</div>
+            <div id="mon-median" class="stat-value">—</div>
+          </div>
+          <div class="card stat-card compact">
+            <div class="stat-label">Jitter</div>
+            <div id="mon-jitter" class="stat-value">—</div>
+          </div>
+          <div class="card stat-card compact">
+            <div class="stat-label">Loss</div>
+            <div id="mon-loss" class="stat-value">—</div>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="chart-header">
+            <div>
+              <div id="mon-target-label" class="chart-title">No target active</div>
+              <div id="mon-target-meta" class="chart-meta">DNS is pre-resolved once before monitoring starts</div>
+            </div>
+            <div class="chart-legend">
+              <span><i class="legend-dot good"></i>&lt;40 ms</span>
+              <span><i class="legend-dot warn"></i>40–80 ms</span>
+              <span><i class="legend-dot bad"></i>Loss / &gt;80 ms</span>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="monitor-chart"></canvas>
+            <div id="monitor-tooltip" class="chart-tooltip hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: Speed Test -->
+      <section id="view-speedtest" class="view">
+        <div class="toolbar card speed-toolbar">
+          <div class="speed-controls-left">
+            <button id="btn-run-speedtest" class="btn btn-primary btn-lg">Run Speed Test</button>
+            <button id="btn-stop-speedtest" class="btn btn-danger btn-lg hidden">Cancel</button>
+
+            <label class="toggle-wrap" title="Caps transfer to ~8 MB down / 2 MB up for metered connections">
+              <input id="speed-low-data" type="checkbox" />
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+              <span class="toggle-text">
+                Quick / Low-Data Mode
+                <small>~8 MB down / 2 MB up</small>
+              </span>
+            </label>
+          </div>
+
+          <div class="speed-meta-right">
+            <span id="speed-pop-badge" class="badge badge-neutral">PoP: —</span>
+            <span id="speed-data-badge" class="badge badge-neutral">Used: 0.0 MB</span>
+          </div>
+        </div>
+
+        <div class="card speed-progress-card">
+          <div class="speed-status-row">
+            <span id="speed-phase-text">Ready to test via Cloudflare (speed.cloudflare.com)</span>
+            <span id="speed-percent-text" class="tabular">0%</span>
+          </div>
+          <div class="progress-bar"><div id="speed-progress-fill" class="progress-fill"></div></div>
+        </div>
+
+        <div class="stat-grid stat-grid-4">
+          <div class="card stat-card hero">
+            <div class="stat-label">Download</div>
+            <div id="spd-down" class="stat-value hero-value">—</div>
+            <div class="stat-meta">Mbps</div>
+          </div>
+          <div class="card stat-card hero">
+            <div class="stat-label">Upload</div>
+            <div id="spd-up" class="stat-value hero-value">—</div>
+            <div class="stat-meta">Mbps</div>
+          </div>
+          <div class="card stat-card hero">
+            <div class="stat-label">Bufferbloat Grade</div>
+            <div id="spd-bloat-grade" class="stat-value hero-value">—</div>
+            <div id="spd-bloat-delta" class="stat-meta">Waiting for test</div>
+          </div>
+          <div class="card stat-card hero">
+            <div class="stat-label">Unloaded Latency</div>
+            <div id="spd-unloaded" class="stat-value hero-value">—</div>
+            <div id="spd-unloaded-jitter" class="stat-meta">Jitter: —</div>
+          </div>
+        </div>
+
+        <div class="stat-grid stat-grid-2">
+          <div class="card stat-card">
+            <div class="stat-label">Loaded Latency — Download</div>
+            <div id="spd-loaded-down" class="stat-value">—</div>
+            <div id="spd-loaded-down-delta" class="stat-meta">Isolated probe client</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-label">Loaded Latency — Upload</div>
+            <div id="spd-loaded-up" class="stat-value">—</div>
+            <div id="spd-loaded-up-delta" class="stat-meta">Isolated probe client</div>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="chart-header">
+            <div>
+              <div class="chart-title">Live Throughput</div>
+              <div class="chart-meta">Real-time Mbps sampled during download &amp; upload phases</div>
+            </div>
+            <div class="chart-legend">
+              <span><i class="legend-dot down"></i>Download</span>
+              <span><i class="legend-dot up"></i>Upload</span>
+            </div>
+          </div>
+          <div class="canvas-wrap compact-canvas">
+            <canvas id="speed-chart"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Traceroute Slide-Over Drawer -->
+  <div id="traceroute-backdrop" class="drawer-backdrop hidden"></div>
+  <aside id="traceroute-drawer" class="drawer hidden" aria-label="Traceroute results">
+    <div class="drawer-header">
+      <div>
+        <h2 id="trace-title" class="drawer-title">Traceroute</h2>
+        <div id="trace-meta" class="drawer-meta">—</div>
+      </div>
+      <div class="drawer-actions">
+        <button id="btn-cancel-trace" class="btn btn-danger btn-sm hidden">Stop</button>
+        <button id="btn-close-trace" class="btn btn-ghost btn-sm">Close</button>
+      </div>
+    </div>
+    <div class="drawer-body">
+      <div id="trace-status" class="trace-status">Idle</div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Hop</th>
+            <th>IP Address</th>
+            <th class="num">RTT 1</th>
+            <th class="num">RTT 2</th>
+            <th class="num">RTT 3</th>
+            <th class="num">Avg</th>
+          </tr>
+        </thead>
+        <tbody id="trace-table-body"></tbody>
+      </table>
+    </div>
+  </aside>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

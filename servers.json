@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "games": [
+    {
+      "id": "valorant",
+      "name": "Valorant",
+      "servers": [
+        { "id": "val-eu-frankfurt", "name": "Frankfurt", "region": "EU", "host": "dynamodb.eu-central-1.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "val-eu-paris", "name": "Paris", "region": "EU", "host": "dynamodb.eu-west-3.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "val-eu-london", "name": "London", "region": "EU", "host": "dynamodb.eu-west-2.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "val-eu-madrid", "name": "Madrid", "region": "EU", "host": "mad-es-ping.vultr.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "val-eu-stockholm", "name": "Stockholm", "region": "EU", "host": "dynamodb.eu-north-1.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "val-eu-warsaw", "name": "Warsaw", "region": "EU", "host": "waw-pl-ping.vultr.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "val-eu-istanbul", "name": "Istanbul", "region": "EU", "host": "37.221.79.1", "tcp_port": 443, "probe": "auto" },
+        { "id": "val-na-virginia", "name": "N. Virginia", "region": "NA", "host": "dynamodb.us-east-1.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "val-na-illinois", "name": "Illinois / Ohio", "region": "NA", "host": "dynamodb.us-east-2.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "val-na-texas", "name": "Texas (Dallas)", "region": "NA", "host": "tx-us-ping.vultr.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "val-na-california", "name": "N. California", "region": "NA", "host": "dynamodb.us-west-1.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "val-na-oregon", "name": "Oregon", "region": "NA", "host": "dynamodb.us-west-2.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "val-ap-tokyo", "name": "Tokyo", "region": "AP", "host": "dynamodb.ap-northeast-1.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "val-ap-singapore", "name": "Singapore", "region": "AP", "host": "dynamodb.ap-southeast-1.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "val-ap-sydney", "name": "Sydney", "region": "AP", "host": "dynamodb.ap-southeast-2.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "val-ap-mumbai", "name": "Mumbai", "region": "AP", "host": "dynamodb.ap-south-1.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "val-ap-hongkong", "name": "Hong Kong", "region": "AP", "host": "dynamodb.ap-east-1.amazonaws.com", "tcp_port": 443, "probe": "auto" }
+      ]
+    },
+    {
+      "id": "cs2",
+      "name": "CS2",
+      "servers": [
+        { "id": "cs2-eu-west", "name": "EU West (Frankfurt)", "region": "EU", "host": "dynamodb.eu-central-1.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "cs2-eu-north", "name": "EU North (Stockholm)", "region": "EU", "host": "dynamodb.eu-north-1.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "cs2-us-east", "name": "US East (Virginia)", "region": "NA", "host": "dynamodb.us-east-1.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "cs2-us-west", "name": "US West (Oregon)", "region": "NA", "host": "dynamodb.us-west-2.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "cs2-ap-singapore", "name": "Asia (Singapore)", "region": "AP", "host": "dynamodb.ap-southeast-1.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "cs2-ap-tokyo", "name": "Asia (Tokyo)", "region": "AP", "host": "dynamodb.ap-northeast-1.amazonaws.com", "tcp_port": 443, "probe": "auto" }
+      ]
+    },
+    {
+      "id": "lol",
+      "name": "League of Legends",
+      "servers": [
+        { "id": "lol-euw", "name": "EUW (Amsterdam)", "region": "EU", "host": "ams-nl-ping.vultr.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "lol-eune", "name": "EUNE (Frankfurt)", "region": "EU", "host": "dynamodb.eu-central-1.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "lol-na", "name": "NA (Chicago / Ohio)", "region": "NA", "host": "dynamodb.us-east-2.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "lol-kr", "name": "KR (Seoul)", "region": "AP", "host": "dynamodb.ap-northeast-2.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "lol-oce", "name": "OCE (Sydney)", "region": "AP", "host": "dynamodb.ap-southeast-2.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "lol-jp", "name": "JP (Tokyo)", "region": "AP", "host": "dynamodb.ap-northeast-1.amazonaws.com", "tcp_port": 443, "probe": "auto" }
+      ]
+    },
+    {
+      "id": "fortnite",
+      "name": "Fortnite",
+      "servers": [
+        { "id": "fn-eu-frankfurt", "name": "EU (Frankfurt)", "region": "EU", "host": "dynamodb.eu-central-1.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "fn-eu-london", "name": "EU (London)", "region": "EU", "host": "dynamodb.eu-west-2.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "fn-na-east", "name": "NA-East (Virginia)", "region": "NA", "host": "dynamodb.us-east-1.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "fn-na-central", "name": "NA-Central (Ohio)", "region": "NA", "host": "dynamodb.us-east-2.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "fn-na-west", "name": "NA-West (Oregon)", "region": "NA", "host": "dynamodb.us-west-2.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "fn-asia", "name": "Asia (Tokyo)", "region": "AP", "host": "dynamodb.ap-northeast-1.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "fn-oce", "name": "Oceania (Sydney)", "region": "AP", "host": "dynamodb.ap-southeast-2.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "fn-me", "name": "Middle East (UAE)", "region": "ME", "host": "dynamodb.me-central-1.amazonaws.com", "tcp_port": 443, "probe": "auto" }
+      ]
+    },
+    {
+      "id": "apex",
+      "name": "Apex Legends",
+      "servers": [
+        { "id": "apex-eu-frankfurt", "name": "Frankfurt", "region": "EU", "host": "dynamodb.eu-central-1.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "apex-eu-london", "name": "London", "region": "EU", "host": "dynamodb.eu-west-2.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "apex-eu-paris", "name": "Paris / Belgium", "region": "EU", "host": "dynamodb.eu-west-3.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "apex-na-virginia", "name": "Virginia", "region": "NA", "host": "dynamodb.us-east-1.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "apex-na-ohio", "name": "Dallas / Ohio", "region": "NA", "host": "dynamodb.us-east-2.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "apex-na-oregon", "name": "Oregon", "region": "NA", "host": "dynamodb.us-west-2.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "apex-ap-tokyo", "name": "Tokyo", "region": "AP", "host": "dynamodb.ap-northeast-1.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "apex-ap-singapore", "name": "Singapore", "region": "AP", "host": "dynamodb.ap-southeast-1.amazonaws.com", "tcp_port": 443, "probe": "auto" },
+        { "id": "apex-ap-sydney", "name": "Sydney", "region": "AP", "host": "dynamodb.ap-southeast-2.amazonaws.com", "tcp_port": 443, "probe": "auto" }
+      ]
+    }
+  ]
+}
